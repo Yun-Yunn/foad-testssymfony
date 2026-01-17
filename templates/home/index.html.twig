@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+  <h1>FOAD - Gestion des tâches</h1>
+  <p>Bienvenue</p>
+
+  {% if app.user %}
+    <p>Tu es connecté en tant que <strong>{{ app.user.email }}</strong>.</p>
+    <p>
+      <a class="btn-link" href="{{ path('taches_new') }}">Créer une tâche</a>
+    </p>
+  {% else %}
+    <p>
+      <a class="btn-link" href="{{ path('app_login') }}">Se connecter</a>
+      <a class="btn-link" href="{{ path('app_register') }}">S'inscrire</a>
+    </p>
+  {% endif %}
+{% endblock %}

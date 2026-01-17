@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block body %}
+  <h1>Connexion</h1>
+
+  {% if error %}
+    <div style="color: #b91c1c; margin-bottom: 12px;">
+      Identifiants invalides.
+    </div>
+  {% endif %}
+
+  {% if app.user %}
+    <div style="margin-bottom: 12px;">
+      Tu es connecté en tant que {{ app.user.email }}.
+      <a href="{{ path('app_logout') }}">Déconnexion</a>
+    </div>
+  {% endif %}
+
+  <form method="post">
+    <div style="margin-bottom: 10px;">
+      <label for="inputEmail">Email</label><br>
+      <input type="email" value="{{ last_username }}" name="email" id="inputEmail" required autofocus>
+    </div>
+
+    <div style="margin-bottom: 10px;">
+      <label for="inputPassword">Mot de passe</label><br>
+      <input type="password" name="password" id="inputPassword" required>
+    </div>
+
+    <div style="margin-bottom: 10px;">
+      <input type="checkbox" name="_remember_me" id="remember_me">
+      <label for="remember_me">Remember me</label>
+    </div>
+
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+    <button class="btn" type="submit">Se connecter</button>
+  </form>
+
+  <p style="margin-top: 14px;">
+    Pas encore de compte ?
+    <a href="{{ path('app_register') }}">Créer un compte</a>
+  </p>
+{% endblock %}

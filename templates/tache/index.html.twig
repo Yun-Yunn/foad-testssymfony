@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tâches{% endblock %}
+
+{% block body %}
+  <h1>Créer une tâche</h1>
+
+  {% if created %}
+    <div class="success-card">
+      ✅ Tâche enregistrée
+    </div>
+  {% endif %}
+
+  {{ form_start(form) }}
+    {{ form_widget(form) }}
+    <button class="btn" type="submit">Créer</button>
+  {{ form_end(form) }}
+
+  <hr style="margin:30px 0;">
+
+  <h2>Mes tâches</h2>
+
+  {% if taches is empty %}
+    <p>Aucune tâche pour le moment.</p>
+  {% else %}
+    <ul>
+      {% for tache in taches %}
+<li style="margin-bottom:12px; display:flex; gap:12px; align-items:flex-start;">
+  <div style="flex:1;">
+    <strong>{{ tache.titre }}</strong>
+    {% if tache.description %}
+      <div style="color:#555;">{{ tache.description }}</div>
+    {% endif %}
+  </div>
+
+  <form method="post" action="{{ path('taches_delete', {id: tache.id}) }}" onsubmit="return confirm('Supprimer cette tâche ?');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete_tache_' ~ tache.id) }}">
+    <button class="btn" type="submit">Supprimer</button>
+  </form>
+</li>
+
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endblock %}

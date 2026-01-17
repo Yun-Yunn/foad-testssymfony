@@ -1,17 +1,97 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+  <head>
+    <meta charset="UTF-8">
+    <title>{% block title %}FOAD{% endblock %}</title>
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f6f7fb;
+        margin: 0;
+        padding: 0;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #111827;
+        padding: 12px 20px;
+      }
+
+      .navbar a {
+        color: #fff;
+        text-decoration: none;
+        margin-right: 12px;
+        font-weight: 600;
+      }
+
+      .navbar a:hover {
+        text-decoration: underline;
+      }
+
+      .nav-right span {
+        color: #9ca3af;
+        margin-right: 12px;
+        font-weight: 500;
+      }
+
+      .page {
+        max-width: 700px;
+        margin: 40px auto;
+        background: white;
+        padding: 24px;
+        border-radius: 14px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      }
+
+      h1 {
+        margin-top: 0;
+      }
+
+      .success-card{
+        background:#ecfdf5;
+        border:1px solid #10b981;
+        color:#065f46;
+        padding:12px 14px;
+        border-radius:10px;
+        margin: 12px 0 18px 0;
+        font-weight:600;
+        width: fit-content;
+      }
+
+      .btn{
+        padding: 10px 14px;
+        border: 0;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="nav-left">
+        <a href="/">FOAD</a>
+        {% if app.user %}
+          <a href="{{ path('taches_new') }}">Nouvelle tâche</a>
+        {% endif %}
+      </div>
+
+      <div class="nav-right">
+        {% if app.user %}
+          <span>{{ app.user.email }}</span>
+          <a href="{{ path('app_logout') }}">Déconnexion</a>
+        {% else %}
+          <a href="{{ path('app_login') }}">Connexion</a>
+          <a href="{{ path('app_register') }}">Inscription</a>
+        {% endif %}
+      </div>
+    </nav>
+
+    <main class="page">
+      {% block body %}{% endblock %}
+    </main>
+  </body>
 </html>
